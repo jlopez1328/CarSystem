@@ -3,7 +3,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Calculator, Home, ShoppingBag, FolderOpen, CreditCard, Bot, CalendarDays, Users, Settings, LogOut, ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAccess } from '@/components/carsystem/AccessProvider';
-import { supabase } from '@/integrations/supabase/client';
+import { supabase } from '@/lib/supabase/client';
 import logo from '@/assets/cdc-logo.png';
 const links=[{to:'/app',label:'CDC',icon:Home},{to:'/app/tienda',label:'Tienda',icon:ShoppingBag},{to:'/app/cotizar',label:'Cotizar',icon:Calculator},{to:'/app/portal',label:'Mi portal',icon:FolderOpen},{to:'/app/creditos',label:'Créditos',icon:CreditCard},{to:'/app/asistente',label:'Asistente IA',icon:Bot},{to:'/app/redes',label:'Contenidos',icon:CalendarDays}] as const;
 export function AppShell(){const {role,signedIn,name}=useAccess();const qc=useQueryClient();const navigate=useNavigate();async function exit(){await qc.cancelQueries();qc.clear();await supabase.auth.signOut();await navigate({to:'/app/acceso',replace:true});}

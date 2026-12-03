@@ -79,13 +79,14 @@ beforeAll(async () => {
     CREATE FUNCTION public.has_role(_user_id uuid,_role public.app_role) RETURNS boolean LANGUAGE sql SECURITY DEFINER SET search_path='' AS $$ SELECT EXISTS(SELECT 1 FROM public.user_roles WHERE user_id=_user_id AND role=_role) $$;
   `);
   await db.exec(readFileSync("supabase/migrations/202612030001_quote_workflow.sql", "utf8"));
+  await db.exec(readFileSync("supabase/migrations/202612030003_prototype_inventory.sql", "utf8"));
 }, 30_000);
 afterAll(async () => {
   await db?.close();
 });
 beforeEach(async () => {
   await db.exec(
-    "RESET ROLE; TRUNCATE public.cdc_quote_events,public.cdc_quote_workflows RESTART IDENTITY; UPDATE public.cdc_prototype_inventory i SET stock=p.stock FROM public.products p WHERE p.id=i.product_id;",
+    "RESET ROLE; TRUNCATE public.cdc_inventory_events,public.cdc_quote_events,public.cdc_quote_workflows RESTART IDENTITY; UPDATE public.cdc_prototype_inventory i SET stock=p.stock FROM public.products p WHERE p.id=i.product_id;",
   );
   await login(customer);
 });
@@ -256,5 +257,54 @@ describe("Validación del formulario", () => {
   });
   it("valida el motivo de pérdida en servidor", () => {
     expect(closeQuoteSchema.safeParse({ id, outcome: "Perdida" }).success).toBe(false);
+  });
+});
+
+describe("Inventario auditado de prototipo", () => {
+  const adjust = (quantity: number, reason = "Conteo físico de prueba") =>
+    db.query("select public.cdc_adjust_prototype_stock($1,$2,$3)", ["P1", quantity, reason]);
+  it("solo gerencia ajusta existencias y exige motivo", async () => {
+    await expect(adjust(5)).rejects.toThrow("Solo administración");
+    await login(advisor);
+    await expect(adjust(5)).rejects.toThrow("Solo administración");
+    await login(admin);
+    await expect(adjust(-1)).rejects.toThrow("cantidad válida");
+    await expect(adjust(5, "")).rejects.toThrow("motivo");
+    expect(await stock()).toBe(2);
+  });
+  it("registra antes/después y repetir el mismo conteo no duplica movimientos", async () => {
+    await login(admin);
+    await adjust(8);
+    await adjust(8);
+    expect(await stock()).toBe(8);
+    const result = await db.query<{ previous_stock: number; new_stock: number }>(
+      "select * from public.cdc_inventory_events",
+    );
+    expect(result.rows).toHaveLength(1);
+    expect(result.rows[0]?.previous_stock).toBe(2);
+    expect(result.rows[0]?.new_stock).toBe(8);
+  });
+  it("el cierre registra un solo movimiento enlazado a la cotización", async () => {
+    await submit();
+    await login(admin);
+    await action("Ganada");
+    await action("Ganada");
+    const result = await db.query<{ quote_id: string; new_stock: number }>(
+      "select * from public.cdc_inventory_events",
+    );
+    expect(result.rows).toHaveLength(1);
+    expect(result.rows[0]?.quote_id).toBe(id);
+    expect(result.rows[0]?.new_stock).toBe(1);
+  });
+  it("los clientes no pueden leer movimientos ni escribir inventario directamente", async () => {
+    await login(admin);
+    await adjust(8);
+    await login(customer);
+    expect((await db.query("select * from public.cdc_inventory_events")).rows).toHaveLength(0);
+    await expect(
+      db.query(
+        "insert into public.cdc_inventory_events(product_id,previous_stock,new_stock,reason) values ('P1',8,9,'falso')",
+      ),
+    ).rejects.toThrow();
   });
 });

@@ -1,5 +1,5 @@
 import { createServerFn } from '@tanstack/react-start';
-import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
+import { requireSupabaseAuth } from '@/lib/supabase/auth-middleware';
 import { z } from 'zod';
 export const getOperations=createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).handler(async({context})=>{
  const [customers,orders,requests,roles,profiles]=await Promise.all([context.supabase.from('cdc_customers').select('*').order('created_at',{ascending:false}),context.supabase.from('cdc_orders').select('*').order('created_at',{ascending:false}),context.supabase.from('cdc_requests').select('*').order('created_at',{ascending:false}),context.supabase.from('user_roles').select('user_id,role'),context.supabase.from('profiles').select('id,display_name')]);

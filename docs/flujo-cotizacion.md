@@ -1,3 +1,5 @@
+> Estado actualizado: flujo e inventario ya activados en el Supabase propio CarSystemDigital. Consulta conexion-supabase.txt. No volver a aplicar la migracion sobre estas tablas existentes.
+
 # Solicitud, cotización y cierre del prototipo
 
 ## Alcance

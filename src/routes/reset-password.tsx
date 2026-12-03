@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
-import { supabase } from '@/integrations/supabase/client';
+import { supabase } from '@/lib/supabase/client';
 import { Button } from '@/components/ui/button';
 export const Route = createFileRoute('/reset-password')({ head: () => ({ meta: [{ title: 'Establecer contraseña — CDC' }, { name: 'description', content: 'Establece tu contraseña del equipo CDC de forma segura.' }, { property: 'og:title', content: 'Establecer contraseña — CDC' }, { property: 'og:description', content: 'Recuperación segura de acceso CDC.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }] }), component: Reset });
 function Reset() {

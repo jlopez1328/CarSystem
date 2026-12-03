@@ -1,0 +1,45 @@
+CARSYSTEMDIGITAL - CONEXION Y MIGRACION A SUPABASE
+
+Proyecto: CarSystemDigital
+Panel: https://supabase.com/dashboard/project/aidlaxsshzbfnrhhegxe
+API de datos: https://aidlaxsshzbfnrhhegxe.supabase.co/rest/v1
+API administrativa: https://aidlaxsshzbfnrhhegxe.supabase.co/functions/v1/carsystem-admin
+
+ESTADO
+La estructura y los datos fueron copiados desde Lovable Cloud con autorizacion explicita. Los identificadores de usuarios y registros se conservaron. Se compararon conteos y firmas de contenido entre origen y destino: los siete conjuntos de datos publicos y las credenciales de los tres usuarios coinciden.
+Copiados: 14 productos, 3 perfiles, 2 roles privilegiados, 2 clientes, 1 pedido de prueba, 2 solicitudes, 7 cotizaciones historicas, 3 usuarios y 4 identidades de acceso.
+No habia archivos ni buckets en Storage. Las imagenes y videos enlazados desde el codigo siguen en sus direcciones existentes.
+No se copiaron sesiones ni tokens de recuperacion; iniciar sesion de nuevo al cambiar de base. Las contrasenas se conservaron como hashes. No se guardaron contrasenas legibles, hashes ni datos personales en GitHub.
+
+CONFIGURACION DEL CODIGO
+Los adaptadores en src/lib/supabase utilizan el nuevo proyecto de forma coherente para navegador, servidor y funciones. Los archivos generados historicos de Lovable se conservan sin editar. La configuracion publica se encuentra en src/lib/supabase/config.ts; la clave publicada identifica la aplicacion y los permisos se controlan con autenticacion y politicas de base de datos. No es una clave administrativa.
+Las tablas y funciones nuevas de cotizacion e inventario ya estan aplicadas en Supabase. No volver a ejecutar el archivo inicial de activacion entregado para Lovable Cloud.
+El origen Lovable Cloud se conserva como referencia; no se borraron sus datos ni se publico un cambio de trafico desde este trabajo. El codigo subido a GitHub debe estar sincronizado y publicado en el alojamiento elegido para que los visitantes usen esta version.
+
+USO
+1. Iniciar sesion con correo y contrasena en /app/acceso. Las cuentas migradas de administrador y asesor tienen acceso por contrasena.
+2. Cliente: /app/cotizar permite enviar y consultar solicitudes propias.
+3. Administrador: /app/admin -> Cotizaciones permite asignar asesor, responder y cerrar. En esa misma pantalla se consultan las siete cotizaciones historicas como archivo; para continuarlas se requiere una solicitud nueva con consentimiento, datos y vigencia actualizados.
+4. Asesor: /app/asesor -> Cotizaciones muestra las que tiene asignadas.
+5. Administrador: /app/admin -> Inventario de prueba permite ajustar conteos con motivo obligatorio y consultar movimientos. Un cierre ganado genera su propio movimiento y no descuenta dos veces.
+6. La existencia del prototipo es independiente de products.stock, usado por el catalogo antiguo. Todo funciona en modo de prueba, sin cobros ni facturas fiscales.
+
+ACCESO Y CONFIGURACION DEL PANEL
+En Supabase -> Authentication -> URL Configuration, establecer Site URL del sitio donde se publique CarSystem y permitir las rutas de recuperacion y de acceso del sitio real, ademas de http://localhost:8080 para pruebas locales si se usa ese puerto.
+Google no hereda las credenciales OAuth de Lovable Cloud. El acceso social permanece deshabilitado en la interfaz hasta configurar el proveedor en Supabase y habilitar GOOGLE_SIGN_IN_ENABLED. La cuenta que solo usaba Google necesita este ajuste o establecer contrasena mediante recuperacion; los mensajes los solicita cada usuario desde la aplicacion.
+El envio y limites de correo dependen de la configuracion SMTP y del plan de Supabase. No se enviaron correos ni se cambiaron contrasenas de los usuarios existentes durante las pruebas.
+La API carsystem-admin exige JWT valido y rol admin consultado en la base para listar usuarios o gestionar contrasenas. La credencial administrativa permanece en el entorno de Supabase; el servidor web no necesita copiarla. La funcion heredada de cotizacion publica con IA queda fuera del flujo nuevo autenticado y requiere configuracion de servidor adicional si se reutiliza.
+
+PRUEBAS REALIZADAS
+- Migracion: los siete conjuntos de datos publicos y hashes de credenciales coinciden con el origen.
+- API real: catalogo con 14 productos, inicio de sesion de cuenta temporal, cotizacion automatica, consulta propia y rechazo de cierre por cliente.
+- API real: lectura anonima de clientes y cotizacion anonima rechazadas; API administrativa rechaza cuenta sin rol admin.
+- Cierre ganador en la base remota probado dentro de una transaccion revertida, sin conceder privilegios permanentes a la cuenta temporal.
+- Cuenta temporal y sus solicitudes eliminadas tras la prueba. Los tres usuarios migrados se conservan.
+- Pruebas locales: 54 aprobadas, incluidas conexiones publicas/autenticadas, cotizaciones y auditoria de inventario. Compilacion TypeScript sin errores.
+- La API administrativa positiva no se probo con la contrasena real de los usuarios; se debe verificar entrando con la cuenta administradora.
+- Avisos de Supabase: las funciones privilegiadas autenticadas son intencionales y validan identidad/propiedad/rol. La proteccion de contrasenas filtradas depende del ajuste/plan de Authentication; no se modifico.
+
+LIMITES DEL EXPEDIENTE
+El catalogo migrado contiene 14 referencias ilustrativas. No se recibieron COT-01 ni INV-01 para validar las 12 referencias del caso. No se inventaron esas evidencias ni se sustituyeron por operaciones de prueba.
+Segun el alcance indicado por el usuario, este trabajo se centra en cotizaciones e inventario; integrantes, Canva/Figma y los otros entregables de negocio quedan a cargo del equipo.

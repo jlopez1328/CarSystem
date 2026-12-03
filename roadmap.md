@@ -25,6 +25,15 @@
 - [x] Respuesta automática determinista y bandeja con asignación por gerencia.
 - [x] Migración para cierre transaccional, auditoría e inventario exclusivo del prototipo.
 - [x] Borrador IA opcional con alternativa manual.
-- [ ] Aplicar migración en el proyecto remoto y verificar recorrido con cuentas del jurado.
+- [x] Aplicar migración en Supabase y comprobar el flujo mediante API.
+- [ ] Verificar el recorrido con las cuentas del jurado.
 - [ ] Cargar y conciliar CSV COT-01/INV-01 (no suministrados).
 - [ ] Mensajería/seguimiento y tablero de ocho indicadores (etapas siguientes).
+
+## Conexion con Supabase propio
+- [x] Estructura y datos migrados a aidlaxsshzbfnrhhegxe; comprobacion de contenido realizada.
+- [x] Flujo de cotizacion activado en la nueva base.
+- [x] Ajustes de inventario de prueba por administracion, motivo e historial.
+- [x] API administrativa desplegada con JWT y autorizacion por rol.
+- [ ] Publicar el codigo nuevo y verificar con las cuentas reales.
+- [ ] Configurar URLs de autenticacion y Google/SMTP en Supabase segun el sitio elegido.

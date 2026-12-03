@@ -1,5 +1,5 @@
 import { createResponsesCall } from './responses.server';
-import { supabaseAdmin } from '@/integrations/supabase/client.server';
+import { supabaseAdmin } from '@/lib/supabase/admin.server';
 
 type Product = { id: string; name: string; brand: string; cat: string; cars: string[]; price: number; stock: number };
 export type QuoteInput = { contactName: string; contact: string; vehicle: string; need: string };

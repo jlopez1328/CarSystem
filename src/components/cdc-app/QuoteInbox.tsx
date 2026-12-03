@@ -1,3 +1,5 @@
+import { getLegacyQuotes } from "@/lib/quote-workflow.functions";
+import { cop } from "@/components/carsystem/catalog-data";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
@@ -17,6 +19,11 @@ import { useAccess } from "@/components/carsystem/AccessProvider";
 
 export function QuoteInbox({ admin }: { admin: boolean }) {
   const { userId } = useAccess();
+  const legacy = useQuery({
+    queryKey: ["legacy-quotes", userId],
+    queryFn: () => getLegacyQuotes(),
+    enabled: admin,
+  });
   const inbox = useQuery({ queryKey: ["quote-inbox", userId], queryFn: () => getWorkflowInbox() });
   const [filter, setFilter] = useState("Abiertas");
   const quotes =
@@ -73,6 +80,29 @@ export function QuoteInbox({ admin }: { admin: boolean }) {
           events={inbox.data?.events.filter((e) => e.quote_id === q.id) ?? []}
         />
       ))}
+      {admin && (
+        <details className="border-t border-border pt-4">
+          <summary className="cursor-pointer font-semibold">
+            Cotizaciones históricas migradas
+          </summary>
+          <p className="my-3 text-xs text-muted-foreground">
+            Se conservan como consulta. Para continuar una cotización antigua, registra una
+            solicitud nueva para confirmar datos, referencias y vigencia.
+          </p>
+          {legacy.error && <p role="alert">{legacy.error.message}</p>}
+          {legacy.data?.map((q) => (
+            <article key={q.id} className="border-b border-border py-3 text-sm">
+              <strong>
+                COT-{q.number} · {q.contact_name}
+              </strong>
+              <p>
+                {q.vehicle} · {cop(Number(q.total))} · {q.status}
+              </p>
+              <p className="text-xs">{new Date(q.created_at).toLocaleString("es-CO")}</p>
+            </article>
+          ))}
+        </details>
+      )}
       <p className="text-xs text-muted-foreground">
         Inventario exclusivo del prototipo, inicializado desde el catálogo ilustrativo. Las 12
         referencias del expediente siguen pendientes de validación.

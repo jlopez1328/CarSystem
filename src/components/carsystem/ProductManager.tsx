@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { Plus, Pencil, Trash2, Save, X } from 'lucide-react';
-import { supabase } from '@/integrations/supabase/client';
+import { supabase } from '@/lib/supabase/client';
 import { catalogQuery } from '@/lib/catalog-query';
 import { Button } from '@/components/ui/button';
 import { CATS, cop } from './catalog-data';

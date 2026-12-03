@@ -29,4 +29,7 @@ npm run dev
 - Tailwind CSS
 
 ## Flujo de cotización del prototipo
-Consulta docs/flujo-cotizacion.md para activar la base existente, probar ambos recorridos y revisar los límites. Los cambios locales y pruebas no requieren el agente de Lovable. La activación SQL remota sigue pendiente.
+Consulta docs/flujo-cotizacion.md para activar la base existente, probar ambos recorridos y revisar los límites. Los cambios locales y pruebas no requieren el agente de Lovable. La activación está aplicada en el nuevo Supabase; ver docs/conexion-supabase.txt.
+
+## Supabase propio y cotizaciones
+La estructura, los datos existentes y el nuevo flujo ya estan en el Supabase CarSystemDigital. Consulta docs/conexion-supabase.txt para acceso, API, pruebas y configuraciones pendientes de publicacion y Google. El panel de administracion incluye Inventario de prueba con ajustes auditados.

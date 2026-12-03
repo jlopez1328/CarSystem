@@ -1,3 +1,4 @@
+import { getBackendConfig } from './supabase/config';
 import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
 import { createClient } from '@supabase/supabase-js';
@@ -11,7 +12,7 @@ export const requestQuote = createServerFn({ method: 'POST' })
     need: z.string().trim().min(5).max(1500),
   }))
   .handler(async ({ data }) => {
-    const url = process.env['SUPABASE_URL'], key = process.env['SUPABASE_PUBLISHABLE_KEY'];
+    const { url, key } = getBackendConfig();
     if (!url || !key) throw new Error('Catálogo no disponible');
     const client = createClient<Database>(url, key, { auth: { persistSession: false }, global: { fetch: (input, init) => {
       const headers = new Headers(init?.headers);

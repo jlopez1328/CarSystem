@@ -1,5 +1,5 @@
 import { redirect } from '@tanstack/react-router';
-import { supabase } from '@/integrations/supabase/client';
+import { supabase } from '@/lib/supabase/client';
 
 export async function requireTeamRole() {
   const { data: { user } } = await supabase.auth.getUser();

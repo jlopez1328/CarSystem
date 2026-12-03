@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireSupabaseAuth } from "@/lib/supabase/auth-middleware";
 import {
   CONSENT_VERSION,
   quoteRequestSchema,
@@ -148,4 +148,29 @@ export const draftWorkflowQuote = createServerFn({ method: "POST" })
     });
     fail(result.error);
     return draft;
+  });
+
+export const getLegacyQuotes = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const role = await context.supabase.rpc("has_role", {
+      _user_id: context.userId,
+      _role: "admin",
+    });
+    if (role.error || !role.data) throw new Error("Acceso denegado");
+    const result = await db(context.supabase)
+      .from("cdc_quotes")
+      .select("id,number,contact_name,vehicle,total,status,created_at")
+      .order("created_at", { ascending: false })
+      .limit(100);
+    fail(result.error);
+    return (result.data ?? []) as {
+      id: string;
+      number: number;
+      contact_name: string;
+      vehicle: string;
+      total: number;
+      status: string;
+      created_at: string;
+    }[];
   });

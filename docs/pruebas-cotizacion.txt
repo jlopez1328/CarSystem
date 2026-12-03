@@ -1,3 +1,5 @@
+ACTUALIZACION: 54 pruebas locales aprobadas y migracion remota verificada. El estado actual y los limites de las pruebas estan detallados en docs/conexion-supabase.txt.
+
 VERIFICACION LOCAL DEL FLUJO DE COTIZACION
 
 - Suite completa: 48 pruebas aprobadas (6 archivos).
