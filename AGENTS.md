@@ -41,3 +41,9 @@ use the editor.
 - Guest App views never fetch private operations; public AI answers use only the public catalog, while personal submissions still require authentication.
 - Keep verified academic case baselines and derived calculations in a browser-safe data module, separate from operational queries, so evidence cannot be confused with App results.
 - Guest quotes are written only by the server (service role) after recomputing prices from the catalog; AI picks product ids, never prices. Team roles alone can read saved quotes.
+
+
+## Local workflow authorization
+The user explicitly authorized local code/database migrations and GitHub changes without the Lovable agent on 2026-12-02. Local workflow migrations are recorded in supabase/migrations; do not rewrite the existing Drizzle history or generated files. Reconcile migration ownership before future Lovable schema edits.
+The quotation workflow uses cdc_prototype_inventory exclusively; winning a quote decrements that test inventory atomically, never products.stock or commercial inventory. Existing checkout rules remain unchanged.
+Authenticated quote requests use user-scoped database functions; no service role key is required. Keep draft AI output untrusted and require advisor confirmation.

@@ -18,3 +18,13 @@
 - [ ] Conectar facturas y pedidos existentes: falta identificar el sistema y disponer de acceso a su integración.
 - [x] Permitir navegación de clientes sin sesión con vistas públicas y acciones privadas protegidas.
 - [x] Añadir gestión administrativa de usuarios, roles/permisos y contraseñas; verificar restricciones.
+
+
+## Flujo intermedio de cotización
+- [x] Código de solicitud autenticada, consentimiento, canal y tipo de cliente.
+- [x] Respuesta automática determinista y bandeja con asignación por gerencia.
+- [x] Migración para cierre transaccional, auditoría e inventario exclusivo del prototipo.
+- [x] Borrador IA opcional con alternativa manual.
+- [ ] Aplicar migración en el proyecto remoto y verificar recorrido con cuentas del jurado.
+- [ ] Cargar y conciliar CSV COT-01/INV-01 (no suministrados).
+- [ ] Mensajería/seguimiento y tablero de ocho indicadores (etapas siguientes).

@@ -1,0 +1,15 @@
+VERIFICACION LOCAL DEL FLUJO DE COTIZACION
+
+- Suite completa: 48 pruebas aprobadas (6 archivos).
+- Nueva suite: 20 pruebas de solicitud, acceso, confirmacion y cierre.
+- PostgreSQL real embebido (PGlite) con roles, auth.uid y datos ficticios locales.
+- Pruebas con permisos por defecto amplios para comprobar revocacion explicita.
+- Casos: precio automatico, sin stock, solicitud desconocida, consentimiento, canal, cantidades invalidas, idempotencia, aislamiento entre clientes y asesores, asignacion admin, perdida con motivo, cierre vencido, stock agotado, doble cierre, precio confirmado y rechazo de escrituras directas.
+- TypeScript: sin errores.
+- Build de produccion: correcto.
+- ESLint en archivos nuevos y proveedor de sesion: sin errores. Advertencia preexistente de Fast Refresh por exportacion del hook de acceso.
+
+LIMITES
+La prueba de cierres competidores usa un solo motor PostgreSQL embebido; no acredita una prueba de carga con conexiones remotas independientes. El SQL implementa bloqueos de filas ordenados, revalidacion y transaccion atomica.
+No se aplico la migracion a Lovable Cloud ni se ejecutaron recorridos en su base publicada. La cuenta Supabase conectada no contiene proyectos. La aplicacion conserva la configuracion actual de Cloud.
+No se gasto credito del agente Lovable. La asistencia IA opcional puede consumir credito del gateway cuando se configure y use; el flujo automatico y el manual no dependen de ella.

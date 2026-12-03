@@ -27,3 +27,6 @@ npm run dev
 - TypeScript
 - React
 - Tailwind CSS
+
+## Flujo de cotización del prototipo
+Consulta docs/flujo-cotizacion.md para activar la base existente, probar ambos recorridos y revisar los límites. Los cambios locales y pruebas no requieren el agente de Lovable. La activación SQL remota sigue pendiente.
