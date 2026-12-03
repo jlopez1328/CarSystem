@@ -1,0 +1,11 @@
+import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { useEffect, useState } from 'react';
+import { supabase } from '@/integrations/supabase/client';
+import { Button } from '@/components/ui/button';
+export const Route = createFileRoute('/reset-password')({ head: () => ({ meta: [{ title: 'Establecer contraseña — CDC' }, { name: 'description', content: 'Establece tu contraseña del equipo CDC de forma segura.' }, { property: 'og:title', content: 'Establecer contraseña — CDC' }, { property: 'og:description', content: 'Recuperación segura de acceso CDC.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }] }), component: Reset });
+function Reset() {
+  const [valid, setValid] = useState(false); const [password, setPassword] = useState(''); const [message, setMessage] = useState(''); const navigate = useNavigate();
+  useEffect(() => { const params = new URLSearchParams(window.location.hash.slice(1)); const type = params.get('type'); if (type === 'recovery' || type === 'invite') { void supabase.auth.getUser().then(({ data }) => setValid(Boolean(data.user))); } }, []);
+  async function submit(e: React.FormEvent) { e.preventDefault(); const { error } = await supabase.auth.updateUser({ password }); if (error) setMessage('No se pudo guardar. Usa una contraseña segura o solicita un enlace nuevo.'); else await navigate({ to: '/equipo' }); }
+  return <section className="mx-auto max-w-md px-4 py-16"><h1 className="text-3xl">Establecer contraseña</h1>{valid ? <form onSubmit={submit} className="mt-6 space-y-4"><label>Nueva contraseña<input type="password" required minLength={12} autoComplete="new-password" value={password} onChange={e => setPassword(e.target.value)} className="mt-2 w-full border border-input bg-background p-3" /></label><Button className="w-full">Guardar contraseña</Button></form> : <p className="mt-4">Abre el enlace de invitación o recuperación enviado a tu correo.</p>}{message && <p role="status">{message}</p>}</section>;
+}

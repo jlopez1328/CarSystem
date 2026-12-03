@@ -1,0 +1,55 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1794016442896,
+      "tag": "0000_cdc_access_catalog",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794016652272,
+      "tag": "0001_restrict_profile_trigger_execution",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794016822696,
+      "tag": "0002_restrict_role_lookup",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1794025812937,
+      "tag": "0003_cdc_app_test_operations",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1794025872784,
+      "tag": "0004_cdc_admin_advisor_listing",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1794026932194,
+      "tag": "0005_cdc_admin_manage_user_roles",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796257912179,
+      "tag": "0006_cdc_quotes",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+export function csat(scores: number[]) { return scores.length ? Math.round(scores.filter(s => s >= 4).length / scores.length * 100) : 0; }
+export function nps(scores: number[]) { return scores.length ? Math.round((scores.filter(s => s >= 9).length - scores.filter(s => s <= 6).length) / scores.length * 100) : 0; }
+export const responseTimes = [{ channel: 'WhatsApp', first: 2, quote: 4 }, { channel: 'Web', first: 1, quote: 3 }, { channel: 'Instagram', first: 4, quote: 7 }, { channel: 'Mostrador', first: 1, quote: 2 }];
+export const satisfaction = [{ week: 'Sem 1', csat: 72, nps: 18 }, { week: 'Sem 2', csat: 78, nps: 26 }, { week: 'Sem 3', csat: 84, nps: 35 }, { week: 'Sem 4', csat: 88, nps: 42 }, { week: 'Sem 5', csat: 91, nps: 48 }, { week: 'Sem 6', csat: 94, nps: 52 }];
